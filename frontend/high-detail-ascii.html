@@ -1,281 +1,213 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>High Detail ASCII Portrait</title>
-
+<title>Portrait Atelier — High Detail ASCII Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-* {
-    box-sizing: border-box;
+:root{
+  --bg:#04050c; --panel:#080b17; --line:rgba(80,230,255,.22); --hot:rgba(80,230,255,.6);
+  --cyan:#35e8ff; --violet:#9a6bff; --magenta:#ff3fd2; --text:#e6f6ff; --dim:#7d90ab;
+  --disp:Orbitron,"Eurostile","Bank Gothic",ui-sans-serif,system-ui,sans-serif;
+  --body:Rajdhani,"Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
 }
-
-body {
-    margin: 0;
-    padding: 22px;
-    background: #0b0d12;
-    color: #f4f6fb;
-    font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;padding:clamp(14px,3vw,44px);color:var(--text);font-family:var(--body);
+  font-size:16px;overflow-x:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 15% -10%,rgba(154,107,255,.22),transparent 45%),
+             radial-gradient(ellipse at 100% 40%,rgba(255,63,210,.1),transparent 35%),
+             radial-gradient(ellipse at 50% 110%,rgba(53,232,255,.12),transparent 40%),var(--bg);
 }
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(53,232,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(53,232,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(#000,transparent 92%);-webkit-mask-image:linear-gradient(#000,transparent 92%)}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.1;mix-blend-mode:screen;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(120,230,255,.2) 4px)}
+.container{max-width:1480px;margin:auto;display:grid;grid-template-columns:minmax(310px,.72fr) minmax(0,1.28fr);gap:24px;align-items:start;animation:boot .8s cubic-bezier(.2,.8,.2,1) both}
+.head{grid-column:1/-1;margin-bottom:6px}
+.meta{display:flex;align-items:center;gap:12px;color:var(--cyan);font-size:12px;letter-spacing:.2em;margin-bottom:14px}
+.meta i{width:7px;height:7px;background:var(--magenta);box-shadow:0 0 14px var(--magenta);animation:blink 1.3s infinite}
+.meta b{width:60px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+h1{margin:0;font-family:var(--disp);font-weight:900;font-size:clamp(30px,5.6vw,74px);line-height:1.02;letter-spacing:-.02em}
+.gradient-text{background:linear-gradient(95deg,var(--cyan),var(--violet) 45%,var(--magenta) 80%,var(--cyan));background-size:250% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 6s linear infinite}
+.subtitle{max-width:640px;margin:16px 0 0;color:#8ea3bd;font-size:18px;line-height:1.5}
 
-.container {
-    max-width: 1000px;
-    margin: auto;
-}
+.panel{position:relative;min-width:0;padding:clamp(20px,2.4vw,32px);background:linear-gradient(140deg,rgba(14,18,38,.96),rgba(6,8,18,.96));
+  border:1px solid var(--line);border-radius:0;box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 0 50px rgba(154,107,255,.04)}
+/* HUD corner brackets */
+.panel::before,.panel::after,.canvas-wrap::before,.canvas-wrap::after{content:"";position:absolute;width:20px;height:20px;pointer-events:none;z-index:4}
+.panel::before{top:-1px;left:-1px;border-top:2px solid var(--cyan);border-left:2px solid var(--cyan)}
+.panel::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--magenta);border-right:2px solid var(--magenta)}
+.canvas-wrap::before{top:-1px;right:-1px;border-top:2px solid var(--violet);border-right:2px solid var(--violet)}
+.canvas-wrap::after{bottom:-1px;left:-1px;border-bottom:2px solid var(--cyan);border-left:2px solid var(--cyan)}
 
-h1 {
-    text-align: center;
-}
+label{display:block;margin:20px 0 8px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#9bb3cc;text-transform:uppercase}
+.label-title{color:var(--text)}
+.value{color:var(--cyan);font-family:var(--disp);font-size:12px;letter-spacing:.04em}
+input[type=file],input[type=text],select{width:100%;min-height:48px;padding:12px 14px;background:#03050b;color:var(--text);
+  border:1px solid rgba(120,160,210,.25);border-radius:0;font:inherit;font-size:16px;transition:border-color .25s,box-shadow .25s}
+input[type=text]{font-family:var(--disp);font-size:15px;letter-spacing:.06em;border-left:3px solid var(--magenta)}
+input[type=text]::placeholder{color:#566684;font-family:var(--body);letter-spacing:.02em}
+input[type=text].invalid{border-color:#ff5c7a;box-shadow:0 0 0 1px #ff5c7a,0 0 22px rgba(255,92,122,.25)}
+input:hover,select:hover{border-color:var(--hot)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+input[type=text]:focus{border-color:var(--cyan);box-shadow:0 0 24px rgba(53,232,255,.18)}
+input[type=file]::file-selector-button{margin-right:12px;padding:8px 12px;border:1px solid var(--cyan);background:#06202a;color:var(--cyan);font:inherit;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--cyan);cursor:pointer}
+.dropzone{border:1px dashed rgba(53,232,255,.4);padding:14px;background:repeating-linear-gradient(135deg,rgba(53,232,255,.04) 0 8px,transparent 8px 16px);position:relative;overflow:hidden}
+.dropzone::after{content:"";position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:dz 3.2s ease-in-out infinite}
+.check{display:flex;gap:10px;margin-top:14px;align-items:flex-start}
+.check input{margin-top:4px;accent-color:var(--magenta)}
+.check label{margin:0;font-size:15px;font-weight:500;letter-spacing:.01em;text-transform:none;color:#a5b6cc;line-height:1.4}
+.privacy-note{display:flex;gap:12px;margin-top:22px;padding:13px;border-left:2px solid var(--cyan);background:linear-gradient(90deg,rgba(53,232,255,.08),transparent)}
+.privacy-icon{color:var(--magenta)}
+.note{margin:0;color:#7a8ea9;font-size:14px;line-height:1.55}
+.privacy-note strong{color:#d7f8ff}
+button{position:relative;overflow:hidden;min-height:48px;margin:16px 8px 0 0;padding:12px 18px;border:1px solid transparent;border-radius:0;font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .2s,filter .25s}
+button::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.45) 48%,transparent 75%);transform:translateX(-130%);transition:transform .6s}
+button:hover:not(:disabled)::before{transform:translateX(130%)}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12)}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.primary{color:#021016;background:linear-gradient(100deg,var(--cyan),#9b8bff 60%,var(--magenta))}
+.secondary{color:#b9d4e6;background:#0b1424;border-color:rgba(53,232,255,.3)}
 
-.subtitle {
-    text-align: center;
-    color: #aab2c3;
-    line-height: 1.6;
-    margin-bottom: 25px;
-}
+.preview-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.section-kicker{color:var(--magenta);font-size:12px;letter-spacing:.2em;font-weight:700}
+.preview h2{margin:6px 0 0;font-family:var(--disp);font-size:clamp(18px,2.4vw,28px);font-weight:700}
+.live-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);color:#9fd8e4;font-size:11px;letter-spacing:.14em;white-space:nowrap}
+.live-pill i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1.2s infinite}
+.status{min-height:26px;margin:14px 0 0;color:#93a8c2;font-size:15px}
+.progress{height:3px;margin:10px 0 18px;background:#121a2c}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));box-shadow:0 0 14px var(--cyan);transition:width .12s linear}
+.canvas-wrap{position:relative;overflow:hidden;padding:12px;background:#010207;border:1px solid var(--line);box-shadow:inset 0 0 50px #000}
+.scan{position:absolute;left:0;right:0;top:0;height:1px;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 20px var(--cyan);animation:scanner 6s ease-in-out infinite}
+canvas#result{display:block;width:100%;height:auto;background:#05060b}
+.preview>.note{margin-top:14px}
 
-.panel {
-    background: #171b25;
-    border: 1px solid #292f3c;
-    border-radius: 14px;
-    padding: 22px;
-    margin-bottom: 20px;
-}
+/* Greeting */
+.greet{position:relative;margin-top:22px;padding:clamp(26px,5vw,56px) 16px;text-align:center;overflow:hidden;border:1px solid rgba(255,120,220,.25);
+  background:radial-gradient(ellipse at 50% 40%,rgba(255,63,210,.16),rgba(255,200,120,.05) 45%,transparent 70%),#07040f;
+  animation:greetIn 1s cubic-bezier(.2,.8,.2,1) both}
+.greet[hidden]{display:none}
+.greet canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.greet-inner{position:relative;z-index:2}
+.greet .hb{display:block;font-family:var(--disp);font-weight:500;font-size:clamp(16px,3.2vw,30px);letter-spacing:.34em;color:#ffeaf8;text-transform:uppercase;margin-bottom:10px}
+.greet .nm{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(44px,12vw,128px);line-height:1.05;
+  background:linear-gradient(100deg,#fff 0%,#ffd98a 25%,#ff7ad9 55%,#fff 80%,#ffd98a);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(255,110,220,.55)) drop-shadow(0 0 48px rgba(255,200,110,.3));animation:sweep 4s linear infinite}
+.greet .hb{opacity:0;transform:translateY(24px);filter:blur(8px);text-shadow:0 0 18px rgba(255,122,217,.8),0 0 40px rgba(255,217,138,.45);animation:letter .9s cubic-bezier(.2,.9,.25,1.2) .05s both}
+.greet .nm span{background:linear-gradient(100deg,#fff,#ffd98a 35%,#ff7ad9 70%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:0 .02em;display:inline-block;opacity:0;transform:translateY(40px) scale(.7);filter:blur(10px);animation:letter .8s cubic-bezier(.2,.9,.25,1.2) forwards}
+.greet.special{box-shadow:0 0 60px rgba(255,63,210,.25),inset 0 0 60px rgba(255,200,120,.08);animation:greetIn 1s both,pulse 3.4s ease-in-out 1s infinite}
+.greet.simple .nm{font-size:clamp(30px,7vw,64px);filter:none;background:linear-gradient(100deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;animation:none}
+.greet.simple{background:#060912;border-color:var(--line)}
+.greet.simple .nm span{animation-duration:.5s}
 
-label {
-    display: block;
-    margin: 16px 0 8px;
-    font-weight: bold;
-}
-
-input[type="file"],
-select {
-    width: 100%;
-    padding: 12px;
-    background: #0d1119;
-    color: white;
-    border: 1px solid #343c4d;
-    border-radius: 8px;
-}
-
-input[type="range"] {
-    width: 100%;
-}
-
-.value {
-    color: #b9a4ff;
-}
-
-button {
-    padding: 13px 18px;
-    margin: 12px 6px 0 0;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.primary {
-    background: #8b5cf6;
-    color: white;
-}
-
-.secondary {
-    background: #303949;
-    color: white;
-}
-
-button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-}
-
-.check {
-    display: flex;
-    gap: 10px;
-    margin-top: 16px;
-    line-height: 1.5;
-}
-
-.check label {
-    margin: 0;
-    font-weight: normal;
-}
-
-.status,
-.note {
-    color: #bfc6d6;
-    line-height: 1.6;
-}
-
-.note {
-    font-size: 13px;
-}
-
-.progress {
-    height: 7px;
-    background: #303747;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 14px 0;
-}
-
-.bar {
-    height: 100%;
-    width: 0;
-    background: #a78bfa;
-}
-
-.preview {
-    text-align: center;
-}
-
-.canvas-wrap {
-    overflow: auto;
-    background: #080a0e;
-    border-radius: 8px;
-}
-
-canvas {
-    display: block;
-    width: 100%;
-    max-width: 760px;
-    height: auto;
-    margin: auto;
-    background: white;
-}
-
-@media (max-width: 600px) {
-    body {
-        padding: 12px;
-    }
-
-    .panel {
-        padding: 15px;
-    }
-}
+@keyframes boot{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes sweep{to{background-position:250% 50%}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes dz{0%,100%{top:0}50%{top:calc(100% - 2px)}}
+@keyframes scanner{0%,100%{transform:translateY(0);opacity:.2}50%{transform:translateY(480px);opacity:1}}
+@keyframes greetIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes letter{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes pulse{50%{box-shadow:0 0 90px rgba(255,63,210,.4),inset 0 0 80px rgba(255,200,120,.14)}}
+@media(max-width:900px){.container{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){body{padding:12px}.container{gap:16px}.panel{padding:17px}button{width:100%;margin-right:0}.preview-heading{align-items:flex-start;flex-direction:column}.canvas-wrap{padding:6px}.greet .hb{letter-spacing:.2em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .greet .nm span{opacity:1;transform:none;filter:none}}
 </style>
 </head>
-
 <body>
-
 <div class="container">
 
-<h1>✦ High Detail ASCII Portrait ✦</h1>
-
-<p class="subtitle">
-Transform your photograph into a realistic character portrait
-with detailed facial shading and animated rendering.
-</p>
+<header class="head">
+  <div class="meta"><i></i> NEURAL PORTRAIT ENGINE <b></b> PHOTON / ASCII RENDER</div>
+  <h1>Render your face<br><span class="gradient-text">in pure light.</span></h1>
+  <p class="subtitle">Upload a photograph, add a name, and watch every pixel become a dense, living field of characters.</p>
+</header>
 
 <section class="panel">
+  <label for="photo"><span class="label-title">Source photograph</span></label>
+  <div class="dropzone"><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></div>
 
-<label for="photo">Upload photograph</label>
-<input id="photo" type="file"
-       accept="image/jpeg,image/png,image/webp">
+  <label for="nameInput"><span class="label-title">Birthday person</span></label>
+  <input id="nameInput" type="text" maxlength="40" autocomplete="off" placeholder="Enter birthday person's name" aria-describedby="nameHint">
+  <p class="note" id="nameHint" style="margin-top:6px"></p>
 
-<label for="detail">
-Portrait detail:
-<span class="value" id="detailValue">420 columns</span>
-</label>
+  <label for="detail">Portrait detail <span class="value" id="detailValue">520 columns</span></label>
+  <input id="detail" type="range" min="180" max="800" step="20" value="520">
 
-<input id="detail" type="range"
-       min="180" max="600" step="20" value="420">
+  <label for="contrast">Contrast <span class="value" id="contrastValue">1.7</span></label>
+  <input id="contrast" type="range" min="0.8" max="2.8" step="0.1" value="1.7">
 
-<label for="contrast">
-Contrast:
-<span class="value" id="contrastValue">1.7</span>
-</label>
+  <label for="blend">Photo clarity blend <span class="value" id="blendValue">0%</span></label>
+  <input id="blend" type="range" min="0" max="80" step="5" value="0">
 
-<input id="contrast" type="range"
-       min="0.8" max="2.8" step="0.1" value="1.7">
-
-<label for="fontSize">Character size</label>
-<select id="fontSize">
+  <label for="fontSize">Character size</label>
+  <select id="fontSize">
     <option value="4">Extra small</option>
     <option value="5" selected>Small — recommended</option>
     <option value="6">Medium small</option>
     <option value="8">Medium</option>
-</select>
+  </select>
 
-<label for="style">Character texture</label>
-<select id="style">
+  <label for="style">Character texture</label>
+  <select id="style">
+    <option value="stars" selected>Dots &amp; stars ( . and * )</option>
     <option value="dense">Dense ASCII shading</option>
     <option value="classic">Classic ASCII</option>
     <option value="blocks">Block shading</option>
-</select>
+  </select>
 
-<label for="speed">Animation speed</label>
-<select id="speed">
+  <label for="speed">Animation speed</label>
+  <select id="speed">
     <option value="1">Slow</option>
     <option value="3" selected>Fast</option>
     <option value="8">Very fast</option>
-</select>
+  </select>
 
-<div class="check">
-    <input id="scanlines" type="checkbox" checked>
-    <label for="scanlines">Fine horizontal scan-line texture</label>
-</div>
+  <div class="check"><input id="scanlines" type="checkbox" checked><label for="scanlines">Fine horizontal scan-line texture</label></div>
+  <div class="check"><input id="edge" type="checkbox" checked><label for="edge">Enhance facial edges and contrast</label></div>
+  <div class="check"><input id="focus" type="checkbox" checked><label for="focus">Focus on subject (soften the background)</label></div>
+  <div class="check"><input id="darkBg" type="checkbox" checked><label for="darkBg">Dark background with light characters</label></div>
+  <div class="check"><input id="consent" type="checkbox"><label for="consent">I consent to processing my photograph locally in this browser.</label></div>
 
-<div class="check">
-    <input id="edge" type="checkbox" checked>
-    <label for="edge">Enhance facial edges and contrast</label>
-</div>
+  <div class="privacy-note"><span class="privacy-icon">✳</span><p class="note"><strong>Private by design.</strong> Your photo is processed locally in this browser and is never uploaded. Use a clear, well-lit photograph for the best result.</p></div>
 
-<div class="check">
-    <input id="darkBg" type="checkbox">
-    <label for="darkBg">Dark background with light characters</label>
-</div>
-
-<div class="check">
-    <input id="consent" type="checkbox">
-    <label for="consent">
-        I consent to processing my photograph locally in this browser.
-    </label>
-</div>
-
-<p class="note">
-Your photo is processed locally and is not uploaded to a server.
-Use a clear, well-lit photograph for the best results.
-</p>
-
-<button class="primary" id="generate">
-Generate Animated Portrait
-</button>
-
-<button class="secondary" id="download" disabled>
-Download PNG
-</button>
-
-<button class="secondary" id="stop" disabled>
-Stop Animation
-</button>
-
+  <button class="primary" id="generate">▶ Initialize render</button>
+  <button class="secondary" id="download" disabled>⇩ Export PNG</button>
+  <button class="secondary" id="stop" disabled>Ⅱ Halt render</button>
 </section>
 
 <section class="panel preview">
-
-<h2>Your Portrait</h2>
-
-<p class="status" id="status">
-Upload a photograph to begin.
-</p>
-
-<div class="progress">
-    <div class="bar" id="bar"></div>
-</div>
-
-<div class="canvas-wrap">
+  <div class="preview-heading">
+    <div><span class="section-kicker">LIVE OUTPUT</span><h2>Output / Portrait</h2></div>
+    <span class="live-pill"><i></i> LIVE CANVAS</span>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite">System ready. Upload a source image to begin.</p>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="canvas-wrap">
+    <div class="scan"></div>
     <canvas id="result" width="1800" height="2200"></canvas>
-</div>
+  </div>
 
-<p class="note">
-Use higher detail settings for finer character patterns.
-The animation draws the portrait row by row.
-</p>
+  <div class="greet" id="greeting" hidden aria-live="polite">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="greet-inner">
+      <span class="hb" id="greetHb">Happy Birthday</span>
+      <span class="nm" id="greetName"></span>
+    </div>
+  </div>
 
+  <p class="note">Use higher detail settings for finer character patterns. The animation draws the portrait row by row.</p>
 </section>
 </div>
 
@@ -285,31 +217,42 @@ The animation draws the portrait row by row.
 const $ = id => document.getElementById(id);
 
 const photoInput = $("photo");
+const nameInput = $("nameInput");
 const detailInput = $("detail");
 const contrastInput = $("contrast");
+const blendInput = $("blend");
 const fontInput = $("fontSize");
 const styleInput = $("style");
 const speedInput = $("speed");
 const scanInput = $("scanlines");
 const edgeInput = $("edge");
 const darkInput = $("darkBg");
+const focusInput = $("focus");
 const consentInput = $("consent");
 
 const canvas = $("result");
 const ctx = canvas.getContext("2d", { alpha: false });
-
 const status = $("status");
 const bar = $("bar");
-
 const generateButton = $("generate");
 const downloadButton = $("download");
 const stopButton = $("stop");
 
+const greeting = $("greeting");
+const greetName = $("greetName");
+const greetHb = $("greetHb");
+const fx = $("fx");
+const fxCtx = fx.getContext("2d");
+
 const W = 1800;
 const H = 2200;
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
 const CHARACTER_SETS = {
-    dense: " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$",
+    dense: " .'`,:;-~_i!lI1|/\\()[]{}?+<>rcvunxzjftLCJUYXZO0Qmwqpdbkhao*#MW&8%B@$",
+    stars: " ..*",
     classic: " .,:;!|+*#%@",
     blocks: " ░▒▓█"
 };
@@ -319,317 +262,427 @@ let animationFrame = null;
 let generationId = 0;
 let completed = false;
 let running = false;
+let fxFrame = null;
 
+/* ───────── UI helpers ───────── */
 function updateLabels() {
-    $("detailValue").textContent =
-        detailInput.value + " columns";
-
-    $("contrastValue").textContent =
-        Number(contrastInput.value).toFixed(1);
+    $("detailValue").textContent = detailInput.value + " columns";
+    $("contrastValue").textContent = Number(contrastInput.value).toFixed(1);
+    $("blendValue").textContent = blendInput.value + "%";
 }
-
+blendInput.addEventListener("input", updateLabels);
 detailInput.addEventListener("input", updateLabels);
 contrastInput.addEventListener("input", updateLabels);
 
-function message(text) {
-    status.textContent = text;
-}
+function message(text) { status.textContent = text; }
 
 function clearCanvas() {
     ctx.fillStyle = darkInput.checked ? "#080808" : "#ffffff";
     ctx.fillRect(0, 0, W, H);
 }
-
 clearCanvas();
+
+function cleanName() {
+    return nameInput.value.replace(/\s+/g, " ").trim();
+}
+
+nameInput.addEventListener("input", () => {
+    nameInput.classList.remove("invalid");
+    $("nameHint").textContent = "";
+});
 
 function stopAnimation(invalidate = true) {
     if (invalidate) generationId++;
-
-    if (animationFrame !== null) {
-        cancelAnimationFrame(animationFrame);
-    }
-
+    if (animationFrame !== null) cancelAnimationFrame(animationFrame);
     animationFrame = null;
     running = false;
-
     generateButton.disabled = false;
     stopButton.disabled = true;
+    hideGreeting();
 }
 
+/* ───────── Photo loading ───────── */
 photoInput.addEventListener("change", () => {
     stopAnimation();
-
     photo = null;
     completed = false;
     downloadButton.disabled = true;
     bar.style.width = "0%";
 
     const file = photoInput.files?.[0];
-
-    if (!file) {
-        message("Choose a photograph to start.");
-        return;
-    }
-
-    if (!file.type.startsWith("image/")) {
-        message("Please choose a valid image.");
-        return;
-    }
-
-    if (file.size > 20 * 1024 * 1024) {
-        message("Please choose an image smaller than 20 MB.");
-        return;
-    }
+    if (!file) { message("Choose a photograph to start."); return; }
+    if (!file.type.startsWith("image/")) { message("Please choose a valid image."); return; }
+    if (file.size > 20 * 1024 * 1024) { message("Please choose an image smaller than 20 MB."); return; }
 
     const url = URL.createObjectURL(file);
     const image = new Image();
-
     image.onload = () => {
         URL.revokeObjectURL(url);
         photo = image;
-        message("Photo loaded. Accept consent and generate.");
+        message("Photo loaded. Add a name, accept consent and generate.");
     };
-
     image.onerror = () => {
         URL.revokeObjectURL(url);
         message("Could not load the photo. Try a JPG or PNG.");
     };
-
     image.src = url;
 });
 
+/* ───────── Image processing ───────── */
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+/* Crop to portrait ratio without stretching, biased toward the top so faces stay in frame. */
 function preparePhoto(image) {
-    const sampleCanvas = document.createElement("canvas");
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.fillStyle = "#000";
+    g.fillRect(0, 0, W, H);
+    g.imageSmoothingQuality = "high";
 
-    sampleCanvas.width = W;
-    sampleCanvas.height = H;
+    const target = W / H;
+    const ratio = image.naturalWidth / image.naturalHeight;
+    let sx = 0, sy = 0, sw = image.naturalWidth, sh = image.naturalHeight;
 
-    const sampleCtx = sampleCanvas.getContext("2d", {
-        willReadFrequently: true
-    });
-
-    sampleCtx.fillStyle = "#ffffff";
-    sampleCtx.fillRect(0, 0, W, H);
-
-    // Crop to portrait dimensions without stretching.
-    const targetRatio = W / H;
-    const imageRatio = image.naturalWidth / image.naturalHeight;
-
-    let sx = 0;
-    let sy = 0;
-    let sw = image.naturalWidth;
-    let sh = image.naturalHeight;
-
-    if (imageRatio > targetRatio) {
-        sw = image.naturalHeight * targetRatio;
+    if (ratio > target) {
+        sw = sh * target;
         sx = (image.naturalWidth - sw) / 2;
     } else {
-        sh = image.naturalWidth / targetRatio;
-        sy = (image.naturalHeight - sh) / 2;
+        sh = sw / target;
+        sy = (image.naturalHeight - sh) * 0.15;   // keep the head, trim more from the bottom
     }
-
-    sampleCtx.drawImage(
-        image,
-        sx, sy, sw, sh,
-        0, 0, W, H
-    );
-
-    return sampleCtx.getImageData(0, 0, W, H).data;
+    g.drawImage(image, sx, sy, sw, sh, 0, 0, W, H);
+    return g.getImageData(0, 0, W, H).data;
 }
 
-function luminanceAt(pixels, x, y) {
-    x = Math.max(0, Math.min(W - 1, Math.round(x)));
-    y = Math.max(0, Math.min(H - 1, Math.round(y)));
-
-    const i = (y * W + x) * 4;
-
-    return (
-        0.2126 * pixels[i] +
-        0.7152 * pixels[i + 1] +
-        0.0722 * pixels[i + 2]
-    );
-}
-
-function clamp(value, min, max) {
-    return Math.max(min, Math.min(max, value));
-}
-
-function analyzePixel(pixels, x, y, contrast) {
-    // Average a small neighborhood without blurring the face excessively.
-    const center = luminanceAt(pixels, x, y);
-    const left = luminanceAt(pixels, x - 2, y);
-    const right = luminanceAt(pixels, x + 2, y);
-    const up = luminanceAt(pixels, x, y - 2);
-    const down = luminanceAt(pixels, x, y + 2);
-
-    let brightness = (
-        center * 4 + left + right + up + down
-    ) / 8;
-
-    // Edge strength helps preserve glasses, eyelids, lips and hair edges.
-    const edgeStrength = (
-        Math.abs(left - right) +
-        Math.abs(up - down)
-    ) / 2;
-
-    if (edgeInput.checked) {
-        const edgeBoost = Math.min(24, edgeStrength * 0.35);
-
-        brightness += brightness > 128
-            ? edgeBoost
-            : -edgeBoost;
+/* Grayscale → unsharp mask → local contrast → blended histogram equalisation. */
+function buildTone(pixels) {
+    const N = W * H;
+    const gray = new Float32Array(N);
+    for (let i = 0, p = 0; i < N; i++, p += 4) {
+        gray[i] = 0.2126 * pixels[p] + 0.7152 * pixels[p + 1] + 0.0722 * pixels[p + 2];
     }
 
-    brightness = clamp(brightness, 0, 255);
-
-    brightness = clamp(
-        (brightness - 128) * contrast + 128,
-        0,
-        255
-    );
-
-    let darkness = 1 - Math.pow(brightness / 255, 0.82);
-
-    if (darkInput.checked) {
-        darkness = 1 - darkness;
+    // Integral image for fast box means of any radius.
+    const S = W + 1;
+    const ii = new Float64Array(S * (H + 1));
+    for (let y = 0; y < H; y++) {
+        let row = 0;
+        for (let x = 0; x < W; x++) {
+            row += gray[y * W + x];
+            ii[(y + 1) * S + x + 1] = ii[y * S + x + 1] + row;
+        }
     }
-
-    return {
-        darkness: clamp(darkness, 0, 1),
-        edgeStrength
+    const boxMean = (x, y, r) => {
+        const x0 = Math.max(0, x - r), x1 = Math.min(W, x + r + 1);
+        const y0 = Math.max(0, y - r), y1 = Math.min(H, y + r + 1);
+        const sum = ii[y1 * S + x1] - ii[y0 * S + x1] - ii[y1 * S + x0] + ii[y0 * S + x0];
+        return sum / ((x1 - x0) * (y1 - y0));
     };
+
+    const tone = new Float32Array(N);
+    const hist = new Uint32Array(256);
+
+    for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+            const i = y * W + x;
+            const g = gray[i];
+            const fine = boxMean(x, y, 2);
+            const broad = boxMean(x, y, 46);
+            let v = g + 1.5 * (g - fine) + 0.7 * (g - broad);
+            v = clamp(v, 0, 255);
+            tone[i] = v;
+            hist[v | 0]++;
+        }
+    }
+
+    // Histogram equalisation, blended so the face never goes too dark or washed out.
+    const lut = new Float32Array(256);
+    let acc = 0;
+    for (let k = 0; k < 256; k++) {
+        acc += hist[k];
+        lut[k] = (acc / N) * 255;
+    }
+    for (let i = 0; i < N; i++) {
+        const v = tone[i];
+        tone[i] = v * 0.5 + lut[v | 0] * 0.5;
+    }
+    return tone;
+}
+
+function toneAt(tone, x, y) {
+    x = clamp(Math.round(x), 0, W - 1);
+    y = clamp(Math.round(y), 0, H - 1);
+    return tone[y * W + x];
 }
 
 function createCharacterGrid(pixels) {
     const columns = Number(detailInput.value);
     const fontSize = Number(fontInput.value);
-    const contrast = Number(contrastInput.value);
-
+    const contrast = 1 + (Number(contrastInput.value) - 1) * 0.45;   // tuned: tone map is already enhanced
     const characters = CHARACTER_SETS[styleInput.value];
+    const dark = darkInput.checked;
+    const useEdge = edgeInput.checked;
+
+    const tone = buildTone(pixels);
+
+    // Continuous-tone underlay: restores photographic clarity beneath the characters.
+    const under = document.createElement("canvas");
+    under.width = W; under.height = H;
+    const uctx = under.getContext("2d");
+    const uimg = uctx.createImageData(W, H);
+    const ud = uimg.data;
+    for (let i = 0, p = 0; i < W * H; i++, p += 4) {
+        const v = clamp((tone[i] - 128) * contrast + 128, 0, 255);
+        ud[p] = v;
+        ud[p + 1] = dark ? v * 0.96 : v;
+        ud[p + 2] = dark ? v * 0.88 : v;
+        ud[p + 3] = 255;
+    }
+    uctx.putImageData(uimg, 0, 0);
 
     const cellWidth = W / columns;
     const cellHeight = fontSize * 1.42;
-
     const rows = Math.floor(H / cellHeight);
-    const actualCellHeight = H / rows;
+    const ch = H / rows;
 
     const grid = [];
 
     for (let row = 0; row < rows; row++) {
         const rowData = [];
-        const y = (row + 0.5) * actualCellHeight;
+        const y0 = Math.floor(row * ch), y1 = Math.min(H, Math.ceil((row + 1) * ch));
 
-        for (let column = 0; column < columns; column++) {
-            const x = (column + 0.5) * cellWidth;
+        for (let col = 0; col < columns; col++) {
+            const x0 = Math.floor(col * cellWidth), x1 = Math.min(W, Math.ceil((col + 1) * cellWidth));
 
-            const result = analyzePixel(
-                pixels,
-                x,
-                y,
-                contrast
-            );
+            // Area average plus the darkest pixel, so thin glasses frames and lashes survive.
+            let sum = 0, count = 0, min = 255;
+            for (let y = y0; y < y1; y++) {
+                for (let x = x0; x < x1; x++) {
+                    const v = tone[y * W + x];
+                    sum += v; count++;
+                    if (v < min) min = v;
+                }
+            }
+            const mean = sum / Math.max(1, count);
+            const cx = (col + 0.5) * cellWidth, cy = (row + 0.5) * ch;
 
-            const darkness = result.darkness;
+            const edgeStrength = (
+                Math.abs(toneAt(tone, cx - cellWidth, cy) - toneAt(tone, cx + cellWidth, cy)) +
+                Math.abs(toneAt(tone, cx, cy - ch) - toneAt(tone, cx, cy + ch))
+            ) / 2;
 
-            const characterIndex = Math.round(
-                darkness * (characters.length - 1)
-            );
+            let b = useEdge ? mean * 0.72 + min * 0.28 : mean;
+            if (useEdge) b += (b > 128 ? 1 : -1) * Math.min(22, edgeStrength * 0.3);
 
-            const character = characters[characterIndex];
+            b = clamp((b - 128) * contrast + 128, 0, 255);
 
-            let shade;
-
-            if (darkInput.checked) {
-                shade = Math.round(20 + darkness * 225);
-            } else {
-                shade = Math.round(250 - darkness * 235);
+            // Soft elliptical focus: fades the busy background so the face stands out.
+            if (focusInput.checked) {
+                const nx = (cx / W - 0.5) / 0.62, ny = (cy / H - 0.46) / 0.68;
+                const f = clamp(1.2 - 0.85 * Math.sqrt(nx * nx + ny * ny), 0.08, 1);
+                b = dark ? b * f : 255 - (255 - b) * f;
             }
 
-            rowData.push({
-                character,
-                shade,
-                darkness,
-                edgeStrength: result.edgeStrength,
-                x: (column + 0.5) * cellWidth,
-                y: (row + 0.5) * actualCellHeight
-            });
-        }
+            let darkness = 1 - Math.pow(b / 255, 0.85);
+            if (dark) darkness = 1 - darkness;
+            darkness = clamp(darkness, 0, 1);
 
+            let character, shade;
+            if (styleInput.value === "stars") {
+                // Ordered dithering: tone is built from the density of "*" and "." marks.
+                const threshold = (BAYER[(row & 3) * 4 + (col & 3)] + 0.5) / 16 - 0.5;
+                const level = clamp(Math.round(darkness * 2 + threshold * 1.1), 0, 2);
+                character = " .*"[level];
+                shade = dark ? 238 : 22;
+            } else {
+                character = characters[Math.round(darkness * (characters.length - 1))];
+                shade = dark ? Math.round(18 + darkness * 232) : Math.round(250 - darkness * 235);
+            }
+
+            rowData.push({ character, shade, darkness, edgeStrength, x: cx, y: cy });
+        }
         grid.push(rowData);
     }
 
-    return {
-        grid,
-        rows,
-        columns,
-        fontSize,
-        cellWidth,
-        darkBackground: darkInput.checked
-    };
+    return { grid, rows, columns, fontSize, cellWidth, darkBackground: dark, under, rowHeight: ch };
 }
 
 function drawRow(data, rowIndex) {
     const row = data.grid[rowIndex];
 
+    const blend = Number(blendInput.value) / 100;
+    if (blend > 0) {
+        const t = Math.round(rowIndex * data.rowHeight);
+        const b = Math.round((rowIndex + 1) * data.rowHeight);
+        ctx.globalAlpha = blend;
+        ctx.drawImage(data.under, 0, t, W, b - t, 0, t, W, b - t);
+        ctx.globalAlpha = 1;
+    }
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
     for (const cell of row) {
+        if (cell.character === " ") continue;
         let shade = cell.shade;
 
-        // Fine alternating lines reproduce the reference texture.
         if (scanInput.checked && rowIndex % 2 === 1) {
-            shade = data.darkBackground
-                ? Math.max(0, shade - 9)
-                : Math.min(255, shade + 10);
+            shade = data.darkBackground ? Math.max(0, shade - 5) : Math.min(255, shade + 6);
         }
 
-        ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
+        // Warm cream characters on dark, matching the reference print.
+        ctx.fillStyle = data.darkBackground
+            ? `rgb(${shade},${Math.round(shade * 0.96)},${Math.round(shade * 0.88)})`
+            : `rgb(${shade},${shade},${shade})`;
 
-        const useBold =
-            cell.darkness > 0.68 ||
-            (
-                edgeInput.checked &&
-                cell.edgeStrength > 35 &&
-                cell.darkness > 0.35
-            );
+        const useBold = cell.darkness > 0.68 ||
+            (edgeInput.checked && cell.edgeStrength > 35 && cell.darkness > 0.35);
 
-        ctx.font =
-            `${useBold ? "bold " : ""}${data.fontSize}px monospace`;
-
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-
-        ctx.fillText(
-            cell.character,
-            cell.x,
-            cell.y,
-            data.cellWidth * 1.15
-        );
+        ctx.font = `${useBold ? "bold " : ""}${data.fontSize}px monospace`;
+        ctx.fillText(cell.character, cell.x, cell.y, data.cellWidth * 1.15);
     }
 }
 
+/* ───────── Birthday greeting ───────── */
+function isMounika(name) { return name.trim().toLowerCase() === "mounika"; }
+
+function hideGreeting() {
+    if (fxFrame !== null) cancelAnimationFrame(fxFrame);
+    fxFrame = null;
+    greeting.hidden = true;
+    greeting.classList.remove("special", "simple");
+    greetName.textContent = "";
+}
+
+function showGreeting(name) {
+    hideGreeting();
+    if (!isMounika(name)) return;   // birthday animation is exclusive to Mounika
+    const special = true;
+    const display = "Mounika";
+
+    greeting.setAttribute("aria-label", "Happy Birthday " + display);
+    greetName.textContent = "";
+    [...display].forEach((ch, i) => {
+        const s = document.createElement("span");
+        s.textContent = ch === " " ? "\u00A0" : ch;
+        s.style.animationDelay = (0.25 + i * (special ? 0.11 : 0.05)) + "s";
+        greetName.appendChild(s);
+    });
+
+    greeting.classList.add(special ? "special" : "simple");
+    greeting.hidden = false;
+    greeting.scrollIntoView({ behavior: REDUCED.matches ? "auto" : "smooth", block: "nearest" });
+
+    if (special) startFx();
+}
+
+/* Floating hearts + sparkles (requestAnimationFrame, skipped for reduced motion). */
+function startFx() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = greeting.clientWidth, h = greeting.clientHeight;
+    fx.width = w * dpr; fx.height = h * dpr;
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const colors = ["#ff7ad9", "#ffd98a", "#ffffff", "#ff3fd2", "#ffb3ec"];
+    const parts = [];
+    const spawn = (heart) => ({
+        heart,
+        x: Math.random() * w,
+        y: heart ? h + 20 : Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: heart ? -(0.5 + Math.random() * 1.1) : (Math.random() - 0.5) * 0.15,
+        size: heart ? 10 + Math.random() * 18 : 2 + Math.random() * 4,
+        life: 0,
+        max: heart ? 0 : 60 + Math.random() * 90,
+        phase: Math.random() * Math.PI * 2,
+        color: colors[(Math.random() * colors.length) | 0]
+    });
+
+    if (REDUCED.matches) {
+        for (let i = 0; i < 14; i++) { const p = spawn(i % 3 === 0); p.y = Math.random() * h; parts.push(p); }
+        drawFx(parts, w, h);
+        return;
+    }
+
+    let last = 0;
+    function loop(t) {
+        if (greeting.hidden) return;
+        if (t - last > 90 && parts.length < 90) {
+            parts.push(spawn(Math.random() < 0.35));
+            parts.push(spawn(false));
+            last = t;
+        }
+        for (let i = parts.length - 1; i >= 0; i--) {
+            const p = parts[i];
+            p.life++;
+            p.x += p.vx + (p.heart ? Math.sin(p.life * 0.03 + p.phase) * 0.5 : 0);
+            p.y += p.vy;
+            if (p.heart ? p.y < -30 : p.life > p.max) parts.splice(i, 1);
+        }
+        drawFx(parts, w, h);
+        fxFrame = requestAnimationFrame(loop);
+    }
+    fxFrame = requestAnimationFrame(loop);
+}
+
+function drawFx(parts, w, h) {
+    fxCtx.clearRect(0, 0, w, h);
+    for (const p of parts) {
+        fxCtx.save();
+        fxCtx.translate(p.x, p.y);
+        fxCtx.fillStyle = p.color;
+        fxCtx.shadowColor = p.color;
+        if (p.heart) {
+            fxCtx.globalAlpha = Math.min(0.85, Math.max(0, p.y / h) + 0.25);
+            fxCtx.shadowBlur = 14;
+            fxCtx.font = `${p.size}px serif`;
+            fxCtx.textAlign = "center";
+            fxCtx.textBaseline = "middle";
+            fxCtx.fillText("♥", 0, 0);
+        } else {
+            const k = Math.sin((p.life / p.max) * Math.PI);
+            const s = p.size * (0.4 + k);
+            fxCtx.globalAlpha = k;
+            fxCtx.shadowBlur = 12;
+            fxCtx.beginPath();
+            fxCtx.moveTo(0, -s * 2); fxCtx.lineTo(s * 0.35, -s * 0.35);
+            fxCtx.lineTo(s * 2, 0);  fxCtx.lineTo(s * 0.35, s * 0.35);
+            fxCtx.lineTo(0, s * 2);  fxCtx.lineTo(-s * 0.35, s * 0.35);
+            fxCtx.lineTo(-s * 2, 0); fxCtx.lineTo(-s * 0.35, -s * 0.35);
+            fxCtx.closePath();
+            fxCtx.fill();
+        }
+        fxCtx.restore();
+    }
+}
+
+/* ───────── Generate / stop / download ───────── */
 function generatePortrait() {
-    if (!photo) {
-        message("Upload a photograph first.");
+    const name = cleanName();
+
+    if (!photo) { message("Upload a photograph first."); return; }
+
+    if (!name) {
+        nameInput.classList.add("invalid");
+        $("nameHint").textContent = "Enter the birthday person's name to continue.";
+        message("Please enter the birthday person's name.");
+        nameInput.focus();
         return;
     }
 
-    if (!consentInput.checked) {
-        message("Please confirm consent before generating.");
-        return;
-    }
+    if (!consentInput.checked) { message("Please confirm consent before generating."); return; }
 
-    stopAnimation();
+    nameInput.value = name;   // show the trimmed, tidy version
+    stopAnimation();          // also hides any previous greeting
 
     const myGeneration = generationId;
-
     running = true;
     completed = false;
-
     generateButton.disabled = true;
     downloadButton.disabled = true;
     stopButton.disabled = false;
-
     bar.style.width = "0%";
-
     message("Analyzing facial details...");
 
     setTimeout(() => {
@@ -638,31 +691,19 @@ function generatePortrait() {
         try {
             const pixels = preparePhoto(photo);
             const data = createCharacterGrid(pixels);
-
             if (myGeneration !== generationId) return;
 
             clearCanvas();
-
             let currentRow = 0;
             const rowsPerFrame = Number(speedInput.value);
-
-            message("Your portrait is drawing...");
+            message("Output / Portrait is drawing...");
 
             function animate() {
                 if (myGeneration !== generationId) return;
 
-                const endRow = Math.min(
-                    currentRow + rowsPerFrame,
-                    data.rows
-                );
-
-                while (currentRow < endRow) {
-                    drawRow(data, currentRow);
-                    currentRow++;
-                }
-
-                bar.style.width =
-                    Math.round(currentRow / data.rows * 100) + "%";
+                const endRow = Math.min(currentRow + rowsPerFrame, data.rows);
+                while (currentRow < endRow) { drawRow(data, currentRow); currentRow++; }
+                bar.style.width = Math.round(currentRow / data.rows * 100) + "%";
 
                 if (currentRow < data.rows) {
                     animationFrame = requestAnimationFrame(animate);
@@ -670,78 +711,62 @@ function generatePortrait() {
                     animationFrame = null;
                     running = false;
                     completed = true;
-
                     generateButton.disabled = false;
                     stopButton.disabled = true;
                     downloadButton.disabled = false;
-
-                    message(
-                        `Portrait complete! ${data.columns} columns rendered.`
-                    );
+                    message(`Portrait complete! ${data.columns} columns rendered.`);
+                    showGreeting(name);   // only after a successful, uninterrupted render
                 }
             }
-
             animationFrame = requestAnimationFrame(animate);
 
         } catch (error) {
             console.error(error);
-
             running = false;
             generateButton.disabled = false;
             stopButton.disabled = true;
-
-            message(
-                "Generation failed. Try reducing the detail setting."
-            );
+            message("Generation failed. Try reducing the detail setting.");
         }
     }, 40);
 }
 
 generateButton.addEventListener("click", generatePortrait);
+nameInput.addEventListener("keydown", e => { if (e.key === "Enter") generatePortrait(); });
 
 stopButton.addEventListener("click", () => {
     if (!running) return;
-
     stopAnimation();
-
     completed = false;
     downloadButton.disabled = true;
-
     message("Animation stopped. Generate again to finish.");
 });
 
 downloadButton.addEventListener("click", () => {
     if (!completed) return;
-
     const link = document.createElement("a");
-
     link.download = "high-detail-ascii-portrait.png";
     link.href = canvas.toDataURL("image/png");
-
     link.click();
 });
 
-[
-    detailInput,
-    contrastInput,
-    fontInput,
-    styleInput,
-    scanInput,
-    edgeInput,
-    darkInput
-].forEach(control => {
+[focusInput, detailInput, contrastInput, blendInput, fontInput, styleInput, scanInput, edgeInput, darkInput].forEach(control => {
     control.addEventListener("change", () => {
-        if (running) {
-            stopAnimation();
-        }
-
+        if (running) stopAnimation();
         completed = false;
         downloadButton.disabled = true;
     });
 });
 
-updateLabels();
+window.addEventListener("resize", () => {
+    if (!greeting.hidden && greeting.classList.contains("special") && !REDUCED.matches) {
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        fx.width = greeting.clientWidth * dpr;
+        fx.height = greeting.clientHeight * dpr;
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+});
 
+updateLabels();
 </script>
 </body>
 </html>
